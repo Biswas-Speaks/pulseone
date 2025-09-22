@@ -1,0 +1,20 @@
+name: Deploy PulseOne
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Build and Test
+      run: |
+        docker compose build
+        docker compose up -d
+        sleep 10
+        curl -f http://localhost:8000/devices || exit 1
+        docker compose down
